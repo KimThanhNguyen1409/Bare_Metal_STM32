@@ -9,6 +9,7 @@
 #define AHBPERIPH_BASE     (PERIPH_BASE + 0x20000UL)
 
 #define RCC_PERIPH_BASE    (AHBPERIPH_BASE + 0x1000UL)
+#define FLASH_PERIPH_BASE  (AHBPERIPH_BASE + 0x2000UL)
 
 // GPIO's address
 #define GPIOG_PERIPH_BASE  (APB2PERIPH_BASE + 0x2000UL)
@@ -44,6 +45,7 @@
 
 #define NVIC_PERIPH_BASE   0xE000E100UL
 
+#define SCB_BASE           0xE000ED00UL
 // AFIO's address
 #define AFIO_PERIPH_BASE   (APB2PERIPH_BASE)
 
@@ -57,6 +59,27 @@
 // CoreDebug's address
 #define DWT_PERIPH_BASE    0xE0001000UL
 #define COREDEBUG_BASE     0xE000EDF0UL
+
+typedef struct
+{
+    volatile uint32_t ACR;
+    volatile uint32_t KEYR;
+    volatile uint32_t OPTKEYR;
+    volatile uint32_t SR;
+    volatile uint32_t CR;
+    volatile uint32_t AR;
+    uint32_t          reserved;
+    volatile uint32_t OBR;
+    volatile uint32_t WRPR;
+} FLASH_TypeDef;
+
+typedef struct
+{
+    volatile uint32_t CPUID; // 0x00
+    volatile uint32_t ICSR;  // 0x04
+    volatile uint32_t VTOR;  // 0x08: Vector Table Offset Register
+    volatile uint32_t AIRCR; // 0x0C: Reset & Interrupt Control
+} SCB_TypeDef;
 
 typedef struct
 {
@@ -227,6 +250,9 @@ typedef enum
 } IRQn_Type;
 
 #define RCC       ((RCC_TypeDef *)RCC_PERIPH_BASE)
+
+#define FLASH     ((FLASH_TypeDef *)FLASH_PERIPH_BASE)
+#define SCB       ((SCB_TypeDef *)SCB_BASE)
 
 #define GPIOA     ((GPIO_TypeDef *)GPIOA_PERIPH_BASE)
 #define GPIOB     ((GPIO_TypeDef *)GPIOB_PERIPH_BASE)
